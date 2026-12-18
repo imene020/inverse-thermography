@@ -1,4 +1,4 @@
-"""Reproduce every number in the README:  python run_all.py   (~3 min on a laptop CPU)"""
+"""Reproduce every number in the README:  python run_all.py   (about 2 minutes on a CPU)"""
 import json, os, time
 import numpy as np
 import matplotlib; matplotlib.use("Agg")

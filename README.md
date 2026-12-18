@@ -10,11 +10,6 @@ design the measurement schedule.
 > 4 mm, α = 4×10⁻⁷ m²/s). The forward model is shared with
 > [thermography-defects](https://github.com/imene020/thermography-defects).
 
-```
-python run_all.py   # all numbers below, ~2 min on a laptop CPU
-pytest -q           # 6 tests
-```
-
 ## The inverse problem
 After a flash, the surface above a delamination at depth *d* stays warmer: in 1-D
 conduction the contrast is C₁(t; d) = T(t; d)/T(t; L) − 1 (method of images). A real defect
@@ -32,7 +27,7 @@ C(t; d, r) = C₁(t; d) · (1 − exp(−r²/4αt)). We observe C at a few times
 
 - **Model misspecification is the dangerous failure.** Ignoring the defect size gives errors
   six times larger *and* very narrow posteriors: the 90% intervals contain the truth only 9%
-  of the time. Confidently wrong.
+  of the time.
 - **Neural posterior estimation** learns q(d | y) from 60,000 simulations (10 s of training),
   never evaluating a likelihood. Its posterior means are within 0.012 mm of the exact ones on
   average, its intervals are well calibrated, and inference is ~80× faster than the grid:
@@ -66,6 +61,16 @@ very early frames carry almost no information about depth for this prior.
 - Replace the mixture density network with a conditional normalising flow or diffusion
   model, and infer depth, radius and material properties jointly for every pixel of a real
   thermogram.
+
+## Reproducing the results
+
+```bash
+pip install -e . pytest
+pytest -q
+python run_all.py
+```
+
+`run_all.py` reproduces every number above in about 2 minutes on a CPU and writes `results/results.json` and the two figures.
 
 ## References
 Cranmer, Brehmer & Louppe (2020), *The frontier of simulation-based inference* · Papamakarios
