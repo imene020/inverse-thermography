@@ -1,0 +1,8 @@
+[project]
+name = "invtherm"
+version = "0.1.0"
+description = "Bayesian and simulation-based inference of defect depth from pulsed thermography, with experimental design"
+requires-python = ">=3.9"
+dependencies = ["numpy", "torch", "matplotlib"]
+[tool.setuptools]
+packages = ["invtherm"]
